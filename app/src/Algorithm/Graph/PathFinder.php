@@ -34,22 +34,27 @@ final class PathFinder
     {
         $this->visited = 0;
 
-        // TODO EXERCITIUL 7
-        //  $queue = new \SplQueue();                   // coada: enqueue() pune la final, dequeue() scoate primul
-        //  $queue->enqueue($from);
-        //  $cameFrom = [self::key($from) => null];      // celulele descoperite si de unde am ajuns in ele
-        //
-        //  cat timp coada nu e goala (!$queue->isEmpty()):
-        //      $cell = $queue->dequeue();
-        //      ++$this->visited;
-        //      daca $cell === $to  =>  return $this->buildPath($cameFrom, $to);    // am ajuns!
-        //
-        //      pentru fiecare $next din $map->neighbors($cell[0], $cell[1]):
-        //          daca NU array_key_exists(self::key($next), $cameFrom):           // celula noua
-        //              $cameFrom[self::key($next)] = $cell;
-        //              $queue->enqueue($next);
-        //
-        //  return null;    // coada s-a golit si nu am ajuns: nu exista drum
+        /** @var \SplQueue<array{0: int, 1: int}> $queue */
+        $queue = new \SplQueue();
+        $queue->enqueue($from);
+        $cameFrom = [self::key($from) => null];
+
+        while (!$queue->isEmpty()) {
+            $cell = $queue->dequeue();
+            ++$this->visited;
+
+            if ($cell === $to) {
+                return $this->buildPath($cameFrom, $to);
+            }
+
+            foreach ($map->neighbors($cell[0], $cell[1]) as $next) {
+                if (!array_key_exists(self::key($next), $cameFrom)) {
+                    $cameFrom[self::key($next)] = $cell;
+                    $queue->enqueue($next);
+                }
+            }
+        }
+
         return null;
     }
 

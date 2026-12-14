@@ -37,15 +37,21 @@ final class TruckLoader
      */
     public function lacom(array $items, int $capacity): array
     {
-        // TODO EXERCITIUL 6
-        //  1. sorteaza $items dupa "lei pe kilogram", de la cel mai mare la cel mai mic:
-        //       usort($items, fn ($a, $b) => $b['valoare'] / $b['greutate'] <=> $a['valoare'] / $a['greutate']);
-        //  2. $chosen = []; $weight = 0; $value = 0;
-        //     pentru fiecare $item:
-        //         daca $weight + $item['greutate'] <= $capacity:
-        //             il adaugi: $chosen[] = $item['nume']; $weight += ...; $value += ...;
-        //  3. return ['valoare' => $value, 'greutate' => $weight, 'alese' => $chosen];
-        return ['valoare' => 0, 'greutate' => 0, 'alese' => []];
+        usort($items, fn ($a, $b) => $b['valoare'] / $b['greutate'] <=> $a['valoare'] / $a['greutate']);
+
+        $chosen = [];
+        $weight = 0;
+        $value = 0;
+
+        foreach ($items as $item) {
+            if ($weight + $item['greutate'] <= $capacity) {
+                $chosen[] = $item['nume'];
+                $weight += $item['greutate'];
+                $value += $item['valoare'];
+            }
+        }
+
+        return ['valoare' => $value, 'greutate' => $weight, 'alese' => $chosen];
     }
 
     /**
