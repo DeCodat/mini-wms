@@ -33,18 +33,24 @@ final class BinarySearch
     {
         $this->comparisons = 0;
 
-        // TODO EXERCITIUL 1
-        //  $left  = 0;                          // inceputul zonei in care mai cautam
-        //  $right = count($sortedCodes) - 1;    // sfarsitul zonei
-        //
-        //  cat timp ($left <= $right):
-        //      $middle = intdiv($left + $right, 2);     // pozitia din mijloc
-        //      ++$this->comparisons;
-        //      daca $sortedCodes[$middle] === $target   => return $middle;
-        //      daca $sortedCodes[$middle] < $target     => $left = $middle + 1;   (mergem la dreapta)
-        //      altfel                                   => $right = $middle - 1;  (mergem la stanga)
-        //
-        //  return -1;   // zona a ramas goala: codul nu exista
+        $left = 0;
+        $right = count($sortedCodes) - 1;
+
+        while ($left <= $right) {
+            $middle = intdiv($left + $right, 2);
+            ++$this->comparisons;
+
+            if ($sortedCodes[$middle] === $target) {
+                return $middle;
+            }
+
+            if ($sortedCodes[$middle] < $target) {
+                $left = $middle + 1;
+            } else {
+                $right = $middle - 1;
+            }
+        }
+
         return -1;
     }
 }

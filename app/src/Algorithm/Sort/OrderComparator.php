@@ -33,12 +33,14 @@ final class OrderComparator
      */
     public function compare(array $a, array $b): int
     {
-        // TODO EXERCITIUL 3
-        //  daca $a['prioritate'] !== $b['prioritate']  =>  return $a['prioritate'] <=> $b['prioritate'];
-        //  daca $a['dataCreare'] !== $b['dataCreare']  =>  return $a['dataCreare'] <=> $b['dataCreare'];
-        //  return $a['numar'] <=> $b['numar'];
-        //
-        //  (datele sunt texte de forma "2026-11-20 09:15:00", asa ca se pot compara direct)
-        return 0;
+        if ($a['prioritate'] !== $b['prioritate']) {
+            return $a['prioritate'] <=> $b['prioritate'];
+        }
+
+        if ($a['dataCreare'] !== $b['dataCreare']) {
+            return $a['dataCreare'] <=> $b['dataCreare'];
+        }
+
+        return $a['numar'] <=> $b['numar'];
     }
 }

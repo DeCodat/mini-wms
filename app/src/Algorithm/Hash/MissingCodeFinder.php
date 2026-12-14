@@ -69,18 +69,20 @@ final class MissingCodeFinder
     {
         $this->operations = 0;
 
-        // TODO EXERCITIUL 2
-        //  Pasul 1 - "etichetam sertarele":
-        //      $index = [];
-        //      pentru fiecare $code din $catalog:  $index[$code] = true;  ++$this->operations;
-        //
-        //  Pasul 2 - verificam codurile cerute:
-        //      $missing = [];
-        //      pentru fiecare $code din $requested:
-        //          ++$this->operations;
-        //          daca NU isset($index[$code])  =>  $missing[] = $code;
-        //
-        //  return $missing;
-        return [];
+        $index = [];
+        foreach ($catalog as $code) {
+            $index[$code] = true;
+            ++$this->operations;
+        }
+
+        $missing = [];
+        foreach ($requested as $code) {
+            ++$this->operations;
+            if (!isset($index[$code])) {
+                $missing[] = $code;
+            }
+        }
+
+        return $missing;
     }
 }
